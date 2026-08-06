@@ -3,7 +3,7 @@
 variable "region" {
   description = "AWS region — must match where your key pair lives."
   type        = string
-  default     = "ap-southeast-1"
+  default     = "ap-southeast-2"
 }
 
 variable "instance_type" {
