@@ -1,0 +1,11 @@
+# Tools for testing and linting — needed to develop the app, not to run it.
+#
+# Install both files when you are working on the code:
+#     pip install -r requirements.txt -r requirements-dev.txt
+#
+# Your CI pipeline installs these too. Production does not need them, which is why they
+# are kept in a separate file.
+
+pytest==8.3.4
+httpx==0.28.1      # FastAPI's TestClient uses this to call the app without a network
+ruff==0.8.4

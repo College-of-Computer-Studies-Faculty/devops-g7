@@ -1,0 +1,9 @@
+# Terraform working files — never commit these.
+# State can contain sensitive values (IPs, resource ids, sometimes secrets); the lock and provider
+# dir are machine-local.
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log

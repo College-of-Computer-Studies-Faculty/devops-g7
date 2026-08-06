@@ -1,0 +1,24 @@
+# Configuration for the two tools your CI pipeline runs: ruff and pytest.
+#
+# ruff   — a linter. It reads your code and complains about problems without running it.
+# pytest — a test runner. It runs the files in tests/ and reports what failed.
+#
+# Both are configured here so that what runs on your laptop and what runs in CI are the
+# same thing. A pipeline that behaves differently from your machine is worse than no
+# pipeline at all.
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# A deliberately small rule set. Enough to catch real mistakes, not so much that the
+# linter becomes something to fight.
+#   E, W — style problems      F — probable bugs (unused imports, undefined names)
+#   I    — import ordering     UP — outdated Python syntax
+select = ["E", "W", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import main.py and db.py, which sit one directory up from tests/.
+pythonpath = ["."]
+addopts = "-v"

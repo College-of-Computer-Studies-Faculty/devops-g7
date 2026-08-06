@@ -1,0 +1,50 @@
+// DevOps Workshop — Dev Container definition.
+//
+// Every Dev Container opened from this repo (VS Code "Reopen in Container", running
+// locally on each participant's own laptop via Docker Desktop) is built from this
+// file, so the whole room gets an identical environment: Node, a working npm, and
+// Docker.
+//
+// Why this file exists (do not remove the postCreateCommand):
+//   Node 20 ships npm 10, and npm 10 CRASHES when installing this workshop's
+//   frontend ("Cannot read properties of null (reading 'edgesOut')"). Upgrading
+//   npm here fixes it for everyone, automatically. Without this file, a freshly
+//   built container gets whatever npm its image happened to ship and Lab 1, step 1
+//   can fail before anyone has done anything.
+{
+  "name": "DevOps Workshop",
+
+  // Node 20 base, pinned to Debian bookworm. Ships npm 10 on purpose — postCreate
+  // upgrades it below. The `-bookworm` pin is NOT optional: the plain `:20` tag now
+  // resolves to Debian trixie, where the docker-in-docker feature below fails to
+  // install ("moby-cli … not available"). bookworm is where it installs cleanly.
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20-bookworm",
+
+  // Docker inside the container (labs build images + Day-2 Compose), plus Terraform and the
+  // AWS CLI so the container matches the hand-installed toolchain (verify.sh Checks 7-8). A
+  // participant who uses the recommended container instead of installing by hand still has
+  // everything Lab 5 (Terraform) and the AWS labs need — no "why don't I have terraform?" mid-lab.
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/terraform:1": {},
+    "ghcr.io/devcontainers/features/aws-cli:1": {}
+  },
+
+  // The fix: replace the crashing npm 10 with npm 11, which fixes the edgesOut bug
+  // and matches the frontend's "engines": { "npm": ">=11" }. PINNED, not @latest:
+  // npm@latest is now npm 12, which requires Node 22 and so FAILS on this Node 20
+  // base — which would break the postCreate (and the whole point of this file).
+  "postCreateCommand": "npm install -g npm@11",
+
+  // Nuxt dev server (3000) + the API (8000), if a group runs the app inside the Dev Container.
+  "forwardPorts": [3000, 8000],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "hashicorp.terraform"
+      ]
+    }
+  }
+}

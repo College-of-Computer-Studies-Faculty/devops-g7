@@ -1,0 +1,15 @@
+# Dependencies and build output — regenerated locally by npm install / pip install / build.
+# Never commit these; they bloat the repo and differ per machine.
+node_modules/
+.venv/
+.nuxt/
+.output/
+dist/
+__pycache__/
+*.pyc
+*_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Local environment / secrets (the shared example stays: .env.example)
+.env
