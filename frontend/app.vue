@@ -3,7 +3,7 @@
     <header>
       <h1>Enrollment</h1>
       <!-- Make it yours: replace this with your team name or number. -->
-      <p class="sub">Your team name here</p>
+      <p class="sub">Noriel's Team</p>
     </header>
 
     <NuxtPage />
