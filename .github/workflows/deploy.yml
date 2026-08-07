@@ -1,14 +1,12 @@
 name: CD — build and deploy the frontend
 
 on:
-  # TODO 1: run this when code lands on the main branch.
-  # Hint:  push:
-  #          branches: [main]
-
+  push:
+    branches: [main]
 
 permissions:
   contents: read
-  packages: write        # lets the workflow push your image to the registry
+  packages: write
 
 jobs:
   build-and-push:
@@ -16,9 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Copy this as-is. GHCR names must be all-lowercase, but github.repository keeps
-      # your account's original capitalization — so we lowercase it once into IMG (your
-      # image "base"; we add -frontend / -backend to it).
       - name: Work out the image name
         run: echo "IMG=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
@@ -32,8 +27,7 @@ jobs:
       - name: Build and push the image
         uses: docker/build-push-action@v6
         with:
-          # TODO 2: the folder with the Dockerfile you wrote in Lab 1.
-          # Hint: context: ./frontend
+          context: ./frontend
           push: true
           tags: ${{ env.IMG }}-frontend:latest
 
@@ -41,7 +35,6 @@ jobs:
     needs: build-and-push
     runs-on: ubuntu-latest
     steps:
-      # Same image base, worked out again for this job.
       - name: Work out the image name
         run: echo "IMG=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
@@ -56,6 +49,4 @@ jobs:
             docker pull "$IMAGE"
             docker stop enrollment-frontend 2>/dev/null || true
             docker rm   enrollment-frontend 2>/dev/null || true
-            # TODO 3: run the new image in the background, mapping the server's
-            # port 80 to the container's port 3000, named enrollment-frontend.
-            # Hint: docker run -d --name enrollment-frontend -p 80:3000 --restart unless-stopped "$IMAGE"
+            docker run -d --name enrollment-frontend -p 80:3000 --restart unless-stopped "$IMAGE"
