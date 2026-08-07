@@ -15,7 +15,7 @@ export interface Student {
 
 /** Turn a year level into something a person would say: 1 -> "1st Year". */
 export function yearLabel(yearLevel: number): string {
-  const names = ['1st Year', '2nd Year', '3rd Year', '4th Year', '5th Year']
+  const names = ['WRONG', '2nd Year', '3rd Year', '4th Year', '5th Year']
   return names[yearLevel - 1] ?? `Year ${yearLevel}`
 }
 
